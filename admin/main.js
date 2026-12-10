@@ -1,6 +1,9 @@
 import Product from "../common/models/Product.js";
 import ProductList from "../common/models/ProductList.js";
 import Api from "../common/api/productApi.js";
+import validateProduct, {
+  clearErrors,
+} from "../common/validation/validation.js";
 
 const api = new Api();
 const productList = new ProductList();
@@ -22,20 +25,20 @@ menuBtn.addEventListener("click", function () {
 const productModal = new Modal(document.getElementById("productModal"));
 
 const addProductBtn = document.getElementById("addProductBtn");
+
 addProductBtn.addEventListener("click", function () {
   editingId = null;
+
   getID("productForm").reset();
+  clearErrors();
 
   getID("modalTitle").textContent = "Add Product";
   getID("submitBtn").textContent = "Add Product";
 
   productModal.show();
 });
-const closeModalBtn = document.getElementById("closeModalBtn");
 
-addProductBtn.addEventListener("click", function () {
-  productModal.show();
-});
+const closeModalBtn = document.getElementById("closeModalBtn");
 
 closeModalBtn.addEventListener("click", function () {
   productModal.hide();
@@ -51,6 +54,15 @@ cancelBtn.addEventListener("click", function () {
 function renderTable(data) {
   const table = getID("productTable");
   table.innerHTML = "";
+
+  if (data.length === 0) {
+    table.innerHTML = `<tr>
+    <td colspan="7" class="px-4 py-12 text-center text-slate-500">
+    No products found.
+    </td>
+    </tr>`;
+    return;
+  }
 
   data.forEach(function (product) {
     const row = document.createElement("tr");
@@ -120,7 +132,7 @@ function fetchProducts() {
     .getListProductAPI()
     .then(function (result) {
       productList.setProducts(result.data);
-      renderTable(productList.getProducts());
+      applyFilters();
       renderStatistics();
     })
     .catch(function (error) {
@@ -209,6 +221,7 @@ function handleEdit(id) {
       getID("modalTitle").textContent = "Edit Product";
       getID("submitBtn").textContent = "Update Product";
 
+      clearErrors();
       productModal.show();
     })
     .catch(function (error) {
@@ -233,10 +246,45 @@ function handleUpdate(product) {
     });
 }
 
+// apply search n sort
+function applyFilters() {
+  const keyword = getID("searchInput").value;
+  const order = getID("sortPrice").value;
+
+  const result = productList.searchByName(keyword);
+
+  if (order === "asc") {
+    result.sort((a, b) => a.price - b.price);
+  } else if (order === "desc") {
+    result.sort((a, b) => b.price - a.price);
+  }
+  renderTable(result);
+}
+
+// search product by name
+function handleSearch() {
+  applyFilters();
+}
+
+getID("searchInput").addEventListener("input", handleSearch);
+
+// sort product by price
+function handleSort() {
+  applyFilters();
+}
+
+// sort event
+getID("sortPrice").addEventListener("change", handleSort);
+
 getID("productForm").addEventListener("submit", function (event) {
   event.preventDefault();
 
   const product = getProductFromForm();
+  const rawPrice = getID("price").value;
+
+  if (!validateProduct(product, rawPrice)) {
+    return;
+  }
 
   if (editingId === null) {
     handleAdd(product);
