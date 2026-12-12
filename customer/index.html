@@ -146,6 +146,7 @@
 
           <button
             type="button"
+            id="cartButton"
             aria-label="Mở giỏ hàng"
             data-drawer-target="cartDrawer"
             data-drawer-show="cartDrawer"
@@ -294,6 +295,7 @@
         <h2 id="cartDrawerLabel" class="text-[21px] font-bold">Giỏ hàng</h2>
         <button
           type="button"
+          onclick="focusCartButton()"
           data-drawer-hide="cartDrawer"
           aria-controls="cartDrawer"
           aria-label="Đóng giỏ hàng"
@@ -335,6 +337,7 @@
           </p>
           <button
             type="button"
+            onclick="focusCartButton()"
             data-drawer-hide="cartDrawer"
             aria-controls="cartDrawer"
             class="mt-4 inline-flex h-11 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"

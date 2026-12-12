@@ -280,3 +280,8 @@ function hideToast() {
   getID("toast").classList.remove("flex");
 }
 window.hideToast = hideToast;
+//Trả focus về nút giỏ hàng
+function focusCartButton() {
+  getID("cartButton").focus();
+}
+window.focusCartButton = focusCartButton;
