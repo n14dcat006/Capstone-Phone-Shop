@@ -22,7 +22,7 @@ function renderListProduct(data) {
   }
   let content = "";
   data.forEach((product) => {
-    content += `<div class="flex flex-col rounded-xl border border-line bg-white p-2.5 transition hover:border-control hover:shadow-card md:p-3">
+    content += `<div id="product-${product.id}" class="flex flex-col rounded-xl border border-line bg-white p-2.5 transition hover:border-control hover:shadow-card md:p-3">
             <div class="flex h-[150px] items-center justify-center overflow-hidden rounded-lg bg-frame md:h-[166px]">
               <img src="${product.img}" alt="${product.name}" class="h-full w-full object-contain p-2.5">
             </div>
@@ -285,3 +285,15 @@ function focusCartButton() {
   getID("cartButton").focus();
 }
 window.focusCartButton = focusCartButton;
+
+//show sản phẩm khi bấm vào nút Xem sản phẩm trên banner
+function showBannerProduct() {
+  const BANNER_KEYWORD = "S26 Ultra";
+  const bannerProduct = productList.searchByName(BANNER_KEYWORD)[0];
+  if (bannerProduct) {
+    getID(`product-${bannerProduct.id}`).scrollIntoView({ behavior: "smooth" });
+  } else {
+    getID("products").scrollIntoView({ behavior: "smooth" });
+  }
+}
+window.showBannerProduct = showBannerProduct;
