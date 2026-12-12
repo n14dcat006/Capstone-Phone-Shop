@@ -22,7 +22,7 @@ function renderListProduct(data) {
   }
   let content = "";
   data.forEach((product) => {
-    content += `<div class="flex flex-col rounded-xl border border-line bg-white p-2.5 transition hover:border-control hover:shadow-card md:p-3">
+    content += `<div id="product-${product.id}" class="flex flex-col rounded-xl border border-line bg-white p-2.5 transition hover:border-control hover:shadow-card md:p-3">
             <div class="flex h-[150px] items-center justify-center overflow-hidden rounded-lg bg-frame md:h-[166px]">
               <img src="${product.img}" alt="${product.name}" class="h-full w-full object-contain p-2.5">
             </div>
@@ -30,17 +30,17 @@ function renderListProduct(data) {
             <p class="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-4 text-muted md:min-h-[36px] md:text-xs md:leading-[18px]" title="${product.desc}">${product.desc}</p>
             <p class="mt-1.5 text-base font-bold text-brand md:mt-3 md:text-[21px]">${product.price.toLocaleString("vi-VN")} ₫</p>
             <ul class="mb-4 mt-2 space-y-1 text-[11px] text-muted md:mt-3 md:text-xs">
-              <li class="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-                <span class="truncate">${product.screen}</span>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mt-px h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                <span class="min-w-0 break-words">${product.screen}</span>
               </li>
-              <li class="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                <span class="truncate">${product.backCamera}</span>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mt-px h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span class="min-w-0 break-words">${product.backCamera}</span>
               </li>
-              <li class="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
-                <span class="truncate">${product.frontCamera}</span>
+              <li class="flex items-start gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mt-px h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+                <span class="min-w-0 break-words">${product.frontCamera}</span>
               </li>
             </ul>
             <button 
@@ -88,6 +88,7 @@ function addToCart(productId) {
   }
   saveCartToStorage();
   renderCart();
+  showToast(`Đã thêm ${product.name} vào giỏ hàng!`);
 }
 window.addToCart = addToCart;
 //lưu giỏ hàng vào localStorage
@@ -279,3 +280,20 @@ function hideToast() {
   getID("toast").classList.remove("flex");
 }
 window.hideToast = hideToast;
+//Trả focus về nút giỏ hàng
+function focusCartButton() {
+  getID("cartButton").focus();
+}
+window.focusCartButton = focusCartButton;
+
+//show sản phẩm khi bấm vào nút Xem sản phẩm trên banner
+function showBannerProduct() {
+  const BANNER_KEYWORD = "S26 Ultra";
+  const bannerProduct = productList.searchByName(BANNER_KEYWORD)[0];
+  if (bannerProduct) {
+    getID(`product-${bannerProduct.id}`).scrollIntoView({ behavior: "smooth" });
+  } else {
+    getID("products").scrollIntoView({ behavior: "smooth" });
+  }
+}
+window.showBannerProduct = showBannerProduct;

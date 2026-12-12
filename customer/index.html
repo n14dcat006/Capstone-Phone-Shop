@@ -58,7 +58,9 @@
     class="flex min-h-screen flex-col bg-white font-sans text-sm text-ink antialiased"
   >
     <!-- ============ Header ============ -->
-    <header class="border-b border-line bg-white px-5 md:px-11 lg:px-8">
+    <header
+      class="sticky top-0 z-20 border-b border-line bg-white px-5 md:px-11 lg:px-8"
+    >
       <div
         class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3 md:h-[76px] md:flex-nowrap md:py-0"
       >
@@ -144,6 +146,7 @@
 
           <button
             type="button"
+            id="cartButton"
             aria-label="Mở giỏ hàng"
             data-drawer-target="cartDrawer"
             data-drawer-show="cartDrawer"
@@ -196,7 +199,7 @@
               Giá ưu đãi <span class="font-bold text-brand">29.490.000 ₫</span>
             </p>
             <a
-              href="#products"
+              onclick="showBannerProduct()"
               class="mt-4 inline-flex h-10 w-fit items-center gap-2.5 rounded-lg bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:mt-7 md:h-11 md:text-sm"
             >
               Xem sản phẩm
@@ -292,6 +295,7 @@
         <h2 id="cartDrawerLabel" class="text-[21px] font-bold">Giỏ hàng</h2>
         <button
           type="button"
+          onclick="focusCartButton()"
           data-drawer-hide="cartDrawer"
           aria-controls="cartDrawer"
           aria-label="Đóng giỏ hàng"
@@ -333,6 +337,7 @@
           </p>
           <button
             type="button"
+            onclick="focusCartButton()"
             data-drawer-hide="cartDrawer"
             aria-controls="cartDrawer"
             class="mt-4 inline-flex h-11 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
@@ -388,7 +393,20 @@
         aria-label="Đóng thông báo"
         class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-frame hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
     </div>
 
