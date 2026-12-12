@@ -1,11 +1,546 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phone Store - Admin</title>
-</head>
-<body>
+<!doctype html>
+<html lang="vi" class="[scrollbar-gutter:stable]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phone Store - Admin</title>
 
-</body>
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flowbite CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            screens: {
+              xs: "360px",
+            },
+            fontFamily: {
+              sans: [
+                '"Be Vietnam Pro"',
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif",
+              ],
+            },
+            colors: {
+              ink: "#111827",
+              muted: "#4B5563",
+              line: "#E5E7EB",
+              control: "#D1D5DB",
+              frame: "#F3F4F6",
+              brand: { DEFAULT: "#1D4ED8", hover: "#1E40AF", soft: "#EFF6FF" },
+            },
+            boxShadow: {
+              card: "0 2px 8px #1118270a",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="bg-slate-100 font-sans text-slate-900">
+    <!-- header  -->
+    <header class="bg-slate-900 text-white border-b border-slate-700">
+      <div class="flex items-center justify-between px-3 sm:px-4 md:px-8 h-16">
+        <!-- Logo & Admin -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="../index.html"
+            class="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white md:h-[34px] md:w-[34px]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[18px] w-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </svg>
+            </span>
+            <span class="text-[22px] font-bold tracking-tight"
+              >CyperMobile</span
+            >
+          </a>
+          <span
+            class="rounded-md bg-slate-700 px-1.5 sm:px-2 py-1 text-[10px] sm:text-xs font-semibold tracking-wider text-slate-200"
+          >
+            ADMIN
+          </span>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex items-center gap-2 md:gap-4">
+          <a
+            href="../index.html"
+            class="flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-700"
+          >
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"
+              />
+            </svg>
+
+            <span class="hidden md:inline">HOME</span>
+          </a>
+          <!-- Hamburger menu -->
+          <button
+            id="menuBtn"
+            type="button"
+            aria-label="Mở menu"
+            class="lg:hidden flex items-center justify-center rounded-lg border border-slate-600 p-2 hover:bg-slate-700 transition"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M4 6h16 M4 12h16 M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="relative flex min-h-[calc(100vh-64px)]">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="hidden lg:block absolute lg:static top-0 bottom-0 right-0 z-40 w-60 shrink-0 bg-slate-900 text-slate-300 p-4"
+      >
+        <!-- Management -->
+        <div class="mb-6">
+          <h2
+            class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
+          >
+            Management
+          </h2>
+
+          <a
+            href="#products"
+            class="flex items-center gap-3 rounded-lg bg-brand px-3 py-3 font-medium text-white"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <path d="M11 18h2" stroke-linecap="round" />
+            </svg>
+
+            <span>Products</span>
+          </a>
+        </div>
+        <!-- Quick Links -->
+        <div class="border-t border-slate-700 pt-6">
+          <h2
+            class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
+          >
+            Quick Links
+          </h2>
+
+          <a
+            href="../customer/index.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium transition hover:bg-slate-800 hover:text-white"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 9l2-6h14l2 6H3z M5 9v12h14V9 M9 21v-7h6v7"
+              />
+            </svg>
+
+            <span>Store</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="flex-1 min-w-0 p-4 md:p-6 xl:p-8">
+        <!-- Page title -->
+        <section class="mb-6">
+          <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+            Product Management
+          </h1>
+
+          <p class="mt-2 text-sm md:text-base text-slate-500">
+            Manage phone catalog
+          </p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <!-- Total Products -->
+          <div
+            class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-brand p-5 shadow-sm"
+          >
+            <h2 class="text-sm font-medium text-slate-500">Total Products</h2>
+            <p
+              id="totalProducts"
+              class="mt-2 text-3xl font-bold text-slate-900"
+            >
+              0
+            </p>
+          </div>
+
+          <!-- iPhone -->
+          <div
+            class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-slate-700 p-5 shadow-sm"
+          >
+            <h2 class="text-sm font-medium text-slate-500">iPhone</h2>
+            <p id="totalIphone" class="mt-2 text-3xl font-bold text-slate-900">
+              0
+            </p>
+          </div>
+
+          <!-- Samsung -->
+          <div
+            class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-slate-700 p-5 shadow-sm"
+          >
+            <h2 class="text-sm font-medium text-slate-500">Samsung</h2>
+            <p id="totalSamsung" class="mt-2 text-3xl font-bold text-slate-900">
+              0
+            </p>
+          </div>
+        </section>
+
+        <!-- Product management -->
+        <section
+          id="products"
+          class="min-w-0 max-w-full bg-white rounded-xl border border-slate-200 shadow-sm"
+        >
+          <!-- Product list header -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 p-4 md:p-6"
+          >
+            <h2 class="text-xl font-bold text-slate-900">Product List</h2>
+
+            <button
+              id="addProductBtn"
+              type="button"
+              class="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover"
+            >
+              + Add Product
+            </button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="flex flex-col sm:flex-row gap-3 px-4 md:px-6 pb-5">
+            <!-- Search -->
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search by name..."
+              class="w-full sm:flex-1 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-brand focus:ring-brand"
+            />
+
+            <!-- Sort -->
+            <select
+              id="sortPrice"
+              class="w-full sm:w-48 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-brand focus:ring-brand"
+            >
+              <option value="default">Sort by price</option>
+              <option value="asc">Price: Low to High</option>
+              <option value="desc">Price: High to Low</option>
+            </select>
+          </div>
+
+          <!-- Product table -->
+          <div class="w-full max-w-full overflow-x-auto">
+            <table class="w-full text-sm text-left text-slate-600">
+              <thead class="bg-slate-800 text-xs uppercase text-white">
+                <tr>
+                  <th scope="col" class="px-4 py-4">ID</th>
+                  <th scope="col" class="px-4 py-4">Image</th>
+                  <th scope="col" class="px-4 py-4">Name</th>
+                  <th scope="col" class="px-4 py-4">Price</th>
+                  <th scope="col" class="px-4 py-4">Brand</th>
+                  <th scope="col" class="px-4 py-4">Details</th>
+                  <th scope="col" class="px-4 py-4">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="productTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="bg-slate-900 border-t border-slate-700 px-4 py-4 text-center text-xs text-slate-400"
+    >
+      <p>&copy; 2026 CyperMobile. All rights reserved.</p>
+    </footer>
+
+    <!-- Product modal -->
+    <div
+      id="productModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="modalTitle"
+      class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4"
+    >
+      <div class="relative w-full max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-xl shadow-lg">
+          <!-- Modal header -->
+          <div
+            class="flex items-center justify-between rounded-t-xl bg-slate-800 px-4 md:px-6 py-4 text-white"
+          >
+            <h2 id="modalTitle" class="text-lg md:text-xl font-semibold">
+              Add Product
+            </h2>
+
+            <button
+              id="closeModalBtn"
+              type="button"
+              aria-label="Close modal"
+              class="rounded-lg px-2 text-2xl text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            >
+              &times;
+            </button>
+          </div>
+
+          <!-- Modal body -->
+          <form id="productForm" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 md:p-6">
+              <!-- Product Name -->
+              <div>
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Product Name
+                </label>
+
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter product name"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+
+                <p id="nameError" class="hidden mt-1 text-xs text-red-600"></p>
+              </div>
+
+              <!-- Price -->
+              <div>
+                <label
+                  for="price"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Price (VND)
+                </label>
+
+                <input
+                  type="number"
+                  id="price"
+                  placeholder="Enter product price"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+
+                <p id="priceError" class="hidden mt-1 text-xs text-red-600"></p>
+              </div>
+
+              <!-- Brand -->
+              <div>
+                <label
+                  for="type"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Brand
+                </label>
+
+                <select
+                  id="type"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                >
+                  <option value="">Select brand</option>
+                  <option value="iphone">iPhone</option>
+                  <option value="samsung">Samsung</option>
+                </select>
+
+                <p id="typeError" class="hidden mt-1 text-xs text-red-600"></p>
+              </div>
+
+              <!-- Screen -->
+              <div>
+                <label
+                  for="screen"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Screen
+                </label>
+
+                <input
+                  type="text"
+                  id="screen"
+                  placeholder="e.g. 6.9 inch OLED"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+
+                <p
+                  id="screenError"
+                  class="hidden mt-1 text-xs text-red-600"
+                ></p>
+              </div>
+
+              <!-- Back Camera -->
+              <div>
+                <label
+                  for="backCamera"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Back Camera
+                </label>
+
+                <input
+                  type="text"
+                  id="backCamera"
+                  placeholder="e.g. 48 MP + 12 MP"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+
+                <p
+                  id="backCameraError"
+                  class="hidden mt-1 text-xs text-red-600"
+                ></p>
+              </div>
+
+              <!-- Front Camera -->
+              <div>
+                <label
+                  for="frontCamera"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Front Camera
+                </label>
+
+                <input
+                  type="text"
+                  id="frontCamera"
+                  placeholder="e.g. 12 MP"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+
+                <p
+                  id="frontCameraError"
+                  class="hidden mt-1 text-xs text-red-600"
+                ></p>
+              </div>
+
+              <!-- Image URL -->
+              <div class="sm:col-span-2">
+                <label
+                  for="img"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                  >Image URL
+                </label>
+                <input
+                  type="text"
+                  id="img"
+                  placeholder="Enter image URL"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                />
+                <p id="imgError" class="hidden mt-1 text-xs text-red-600"></p>
+              </div>
+
+              <!-- Description -->
+              <div class="sm:col-span-2">
+                <label
+                  for="desc"
+                  class="block mb-2 text-sm font-semibold text-slate-700"
+                >
+                  Description
+                </label>
+
+                <textarea
+                  id="desc"
+                  rows="3"
+                  placeholder="Enter product description"
+                  class="w-full resize-y rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-sm focus:border-brand focus:ring-brand"
+                ></textarea>
+
+                <p id="descError" class="hidden mt-1 text-xs text-red-600"></p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Modal footer -->
+          <div
+            class="flex items-center justify-end gap-3 border-t border-slate-200 p-4 md:px-6"
+          >
+            <button
+              id="cancelBtn"
+              type="button"
+              class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="submitBtn"
+              type="submit"
+              form="productForm"
+              class="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover"
+            >
+              Add Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- flowbite JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <!-- main JS -->
+    <script type="module" src="./main.js"></script>
+  </body>
 </html>
