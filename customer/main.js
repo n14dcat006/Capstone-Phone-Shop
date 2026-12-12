@@ -88,6 +88,7 @@ function addToCart(productId) {
   }
   saveCartToStorage();
   renderCart();
+  showToast(`Đã thêm ${product.name} vào giỏ hàng!`);
 }
 window.addToCart = addToCart;
 //lưu giỏ hàng vào localStorage
